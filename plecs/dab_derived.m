@@ -6,6 +6,7 @@ d     = V1/(n_tr*V2);         % voltage conversion ratio [-]
 
 % 2. Maximum transferable power (phi = 90 deg)
 P_max = n_tr*V1*V2/(8*fs*Lk);
+assert(P_rated <= P_max, 'P_rated = %.0f W exceeds P_max = %.0f W: reduce P_rated or Lk', P_rated, P_max);
 
 % 3. Phase shift for rated power: D^2 - D + P/k = 0, D = phi/pi
 k         = n_tr*V1*V2/(2*fs*Lk);
