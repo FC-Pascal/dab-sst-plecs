@@ -1,0 +1,72 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="qqWw4zO-Lqq5J1oeJNoo">
+    <mxGraphModel dx="2184" dy="1833" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-10" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="K0WKb1gDp4iDyOE8uMPe-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="MV AC grid" vertex="1">
+          <mxGeometry height="60" width="120" x="-300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-23" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="K0WKb1gDp4iDyOE8uMPe-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="AC/DC rectifier (cascaded H-bridge)" vertex="1">
+          <mxGeometry height="60" width="120" x="-90" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-24" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="420" y="79.75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#1ba1e2;fontColor=light-dark(#FFFFFF,#FFFFFF);strokeColor=#006EAF;" value="DAB cell 2&lt;div&gt;Modelled cell: 800 V&amp;nbsp; -&amp;gt; 400 V, 10 kW&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="100" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-13" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="K0WKb1gDp4iDyOE8uMPe-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="&#xa;400 V LVDC bus&#xa;&#xa;" vertex="1">
+          <mxGeometry height="60" width="120" x="425" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Loads / storage / EV" vertex="1">
+          <mxGeometry height="60" width="120" x="650" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-29" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="K0WKb1gDp4iDyOE8uMPe-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="DAB cell N" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-34" edge="1" parent="1" source="K0WKb1gDp4iDyOE8uMPe-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="K0WKb1gDp4iDyOE8uMPe-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="DAB cell 1" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-27" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="K0WKb1gDp4iDyOE8uMPe-8" value="">
+          <mxGeometry relative="1" width="100" x="-0.0476" as="geometry">
+            <Array as="points">
+              <mxPoint x="30" y="120" />
+              <mxPoint x="80" y="120" />
+              <mxPoint x="80" y="160" />
+            </Array>
+            <mxPoint x="30" y="80" as="sourcePoint" />
+            <mxPoint x="150" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="K0WKb1gDp4iDyOE8uMPe-32" edge="1" parent="1" style="edgeStyle=segmentEdgeStyle;endArrow=classic;html=1;curved=0;rounded=0;endSize=8;startSize=8;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="K0WKb1gDp4iDyOE8uMPe-9" value="">
+          <mxGeometry relative="1" width="100" x="-0.2222" as="geometry">
+            <Array as="points">
+              <mxPoint x="70" y="50" />
+              <mxPoint x="70" />
+            </Array>
+            <mxPoint x="30" y="50" as="sourcePoint" />
+            <mxPoint x="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

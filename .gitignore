@@ -1,0 +1,5 @@
+results/raw/*
+!results/raw/.gitkeep
+Thumbs.db
+desktop.ini
+*.tmp
