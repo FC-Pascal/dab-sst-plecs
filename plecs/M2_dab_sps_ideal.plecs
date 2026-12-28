@@ -385,7 +385,7 @@ Plecs {
       }
       Parameter {
         Variable      "i_init"
-        Value         "0"
+        Value         "i_init"
         Show          off
       }
     }
@@ -729,13 +729,13 @@ Plecs {
       Location      [0, 24; 1280, 660]
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAIAA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
-"///wAAAGIA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABiAP///wAAAAMAAAAAAAAAAPw"
-"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQAAAAAAP////8AAABEAP///wAABQAAAAJdAAAA"
+"///wAAAGIA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABiAP///wAAAAMAAAUAAAAAs/w"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAABQAAAABEAP///wAABQAAAAGkAAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
-      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":185,\"Labels\":[],"
-"\"VisualIdxs\":[]}"
+      HeaderState   "{\"DefaultSecSize\":0,\"FirstSecSize\":185,\"Labels\":[\""
+"Delta\"],\"VisualIdxs\":[3]}"
       PlotPalettes  "AAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 "=="
@@ -743,7 +743,7 @@ Plecs {
       TimeRange     "0"
       ScrollingMode "1"
       SingleTimeAxis "1"
-      Open          "0"
+      Open          "1"
       Ts            "-1"
       SampleLimit   "0"
       XAxisLabel    "Time / s"
@@ -841,7 +841,7 @@ Plecs {
     }
     Component {
       Type          Ammeter
-      Name          "Am_dc2"
+      Name          "Am_dc"
       Show          on
       Position      [375, 130]
       Direction     right
@@ -850,7 +850,7 @@ Plecs {
     }
     Component {
       Type          Ammeter
-      Name          "Am_iL1"
+      Name          "Am_iL"
       Show          on
       Position      [595, 120]
       Direction     right
@@ -885,7 +885,7 @@ Plecs {
       SrcComponent  "V1src"
       SrcTerminal   1
       Points        [325, 130]
-      DstComponent  "Am_dc2"
+      DstComponent  "Am_dc"
       DstTerminal   1
     }
     Connection {
@@ -898,13 +898,13 @@ Plecs {
         DstTerminal   1
       }
       Branch {
-        DstComponent  "Am_dc2"
+        DstComponent  "Am_dc"
         DstTerminal   2
       }
     }
     Connection {
       Type          Wire
-      SrcComponent  "Am_iL1"
+      SrcComponent  "Am_iL"
       SrcTerminal   2
       Points        [620, 120; 620, 130]
       DstComponent  "Lk"
@@ -1066,7 +1066,7 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Am_iL1"
+      SrcComponent  "Am_iL"
       SrcTerminal   3
       Points        [595, 185]
       DstComponent  "Scope"
@@ -1096,7 +1096,7 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Am_dc2"
+      SrcComponent  "Am_dc"
       SrcTerminal   3
       Points        [370, 145; 370, 305]
       DstComponent  "Avg_P"
@@ -1115,7 +1115,7 @@ Plecs {
         Points        [495, 175]
         Branch {
           Points        [495, 120]
-          DstComponent  "Am_iL1"
+          DstComponent  "Am_iL"
           DstTerminal   1
         }
         Branch {

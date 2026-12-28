@@ -30,6 +30,10 @@ P_check = V1*i_avg;
 assert(abs(P_check - P_rated)/P_rated < 1e-3, 'Power check FAILED');
 % 7. Gate timing: secondary bridge is delayed by phi/360 of a period
 t_shift = mod(phi_op_deg/360, 1)*Ts_sw;   % [s]; mod() turns a negative phi into a lead
+% 8. Steady-state inductor current at t = 0 for the commanded phase shift
+%    (same derivation as i_0, but uses |phi_op| so it is valid for both power directions)
+phi_op = phi_op_deg*pi/180;
+i_init = -(V1*pi - n_tr*V2*(pi - 2*abs(phi_op)))/(2*wL);
 
 fprintf('--- DAB derived parameters ---\n');
 fprintf('Ts_sw = %.2f us | d = %.3f | P_max = %.2f kW\n', Ts_sw*1e6, d, P_max/1e3);
