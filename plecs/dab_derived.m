@@ -28,6 +28,8 @@ i_rms2 = n_tr*i_rms;          % secondary RMS [A]
 i_avg   = D_rated*(i_0 + i_phi)/2 + (1-D_rated)*(i_phi - i_0)/2;
 P_check = V1*i_avg;
 assert(abs(P_check - P_rated)/P_rated < 1e-3, 'Power check FAILED');
+% 7. Gate timing: secondary bridge is delayed by phi/360 of a period
+t_shift = mod(phi_op_deg/360, 1)*Ts_sw;   % [s]; mod() turns a negative phi into a lead
 
 fprintf('--- DAB derived parameters ---\n');
 fprintf('Ts_sw = %.2f us | d = %.3f | P_max = %.2f kW\n', Ts_sw*1e6, d, P_max/1e3);
