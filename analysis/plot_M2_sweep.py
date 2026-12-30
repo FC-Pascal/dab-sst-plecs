@@ -2,7 +2,7 @@
 
 Reads  results/processed/M2_phi_sweep.csv       (37 PLECS runs)
        results/processed/M2_phi_analytical.csv  (dense analytical curve from dab_derived.m)
-Writes report/figures/M2/fig_M2_07_phi_sweep_verification.png and .pdf
+Writes reports/figures/M2/fig_M2_07_phi_sweep_verification.png and .pdf
 """
 from pathlib import Path
 
