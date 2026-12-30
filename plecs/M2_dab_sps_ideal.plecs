@@ -51,8 +51,8 @@ Plecs {
   ExternalModeSettings ""
   AlgebraicLoopMethod "1"
   AlgebraicLoopTolerance "1e-6"
-  ScriptsDialogGeometry ""
-  ScriptsDialogSplitterPos "0"
+  ScriptsDialogGeometry "[406 208 500 244]"
+  ScriptsDialogSplitterPos "48"
   MixedSignalSolverBypassOperatingPoint "1"
   MixedSignalSolverInitialConditions "2"
   MixedSignalSolverMaxNewtonIterations "25"
@@ -69,6 +69,14 @@ Plecs {
   NetlistParserDetails "2"
   InvalidNetlistFunctionEvaluationMsg "1"
   IncompatibleInitialConditionMsg "2"
+  Terminal {
+    Type          Output
+    Index         "1"
+  }
+  Terminal {
+    Type          Output
+    Index         "2"
+  }
   Schematic {
     Location      [0, 24; 1280, 638]
     ZoomFactor    1
@@ -118,7 +126,7 @@ Plecs {
       Type          PulseGenerator
       Name          "G_sec"
       Show          on
-      Position      [625, 85]
+      Position      [645, 85]
       Direction     right
       Flipped       off
       LabelPosition south
@@ -730,7 +738,7 @@ Plecs {
       State         "AAAA/wAAAAD9AAAAAgAAAAEAAAAAAAAAAPwCAAAAA/sAAAAQAFoAbwBvA"
 "G0AQQByAGUAYQAAAAAA/////wAAAIAA////+wAAABQAUwBhAHYAZQBkAFYAaQBlAHcAcwAAAAAA//"
 "///wAAAGIA////+wAAAAwAVAByAGEAYwBlAHMAAAAAAP////8AAABiAP///wAAAAMAAAUAAAAAs/w"
-"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQBAAAAAAAABQAAAABEAP///wAABQAAAAGkAAAA"
+"BAAAAAfsAAAAUAEQAYQB0AGEAVwBpAGQAZwBlAHQIAAAAAAAABQAAAABEAP///wAABQAAAAJdAAAA"
 "BAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAEAAAAOAFQAbwBvAGwAQgBhAHIBAAAAAP////8AAAAAA"
 "AAAAA=="
       SavedViews    "AAAAAgAAAAA="
@@ -856,6 +864,44 @@ Plecs {
       Direction     right
       Flipped       on
       LabelPosition north
+    }
+    Component {
+      Type          Output
+      Name          "Out1"
+      Show          on
+      Position      [595, 360]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "1"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
+    }
+    Component {
+      Type          Output
+      Name          "Out2"
+      Show          on
+      Position      [735, 55]
+      Direction     right
+      Flipped       off
+      LabelPosition south
+      Parameter {
+        Variable      "Index"
+        Value         "2"
+        Show          on
+      }
+      Parameter {
+        Variable      "Width"
+        Value         "-1"
+        Show          off
+      }
     }
     Connection {
       Type          Wire
@@ -998,7 +1044,7 @@ Plecs {
       Type          Signal
       SrcComponent  "G_sec"
       SrcTerminal   1
-      Points        [645, 85]
+      Points        [665, 85]
       Branch {
         Points        [685, 85; 685, 160; 705, 160]
         Branch {
@@ -1012,7 +1058,6 @@ Plecs {
         }
       }
       Branch {
-        Points        [645, 260]
         DstComponent  "NOT_sec"
         DstTerminal   2
       }
@@ -1066,33 +1111,10 @@ Plecs {
     }
     Connection {
       Type          Signal
-      SrcComponent  "Am_iL"
-      SrcTerminal   3
-      Points        [595, 185]
-      DstComponent  "Scope"
-      DstTerminal   2
-    }
-    Connection {
-      Type          Signal
       SrcComponent  "Avg_P"
       SrcTerminal   1
       DstComponent  "K_P"
       DstTerminal   1
-    }
-    Connection {
-      Type          Signal
-      SrcComponent  "K_P"
-      SrcTerminal   2
-      Points        [1190, 305; 1190, 270]
-      Branch {
-        Points        [1190, 195]
-        DstComponent  "Scope"
-        DstTerminal   3
-      }
-      Branch {
-        DstComponent  "P_disp"
-        DstTerminal   1
-      }
     }
     Connection {
       Type          Signal
@@ -1187,5 +1209,67 @@ Plecs {
         DstTerminal   1
       }
     }
+    Connection {
+      Type          Signal
+      SrcComponent  "K_P"
+      SrcTerminal   2
+      Points        [550, 305]
+      Branch {
+        Points        [1190, 305; 1190, 270]
+        Branch {
+          Points        [1190, 195]
+          DstComponent  "Scope"
+          DstTerminal   3
+        }
+        Branch {
+          DstComponent  "P_disp"
+          DstTerminal   1
+        }
+      }
+      Branch {
+        Points        [550, 360]
+        DstComponent  "Out1"
+        DstTerminal   1
+      }
+    }
+    Connection {
+      Type          Signal
+      SrcComponent  "Am_iL"
+      SrcTerminal   3
+      Points        [595, 145]
+      Branch {
+        Points        [595, 185]
+        DstComponent  "Scope"
+        DstTerminal   2
+      }
+      Branch {
+        Points        [610, 145; 610, 55]
+        DstComponent  "Out2"
+        DstTerminal   1
+      }
+    }
+  }
+  Script {
+    Name          "M2 phi sweep"
+    Script        "% M2 phase-shift sweep: simulated vs analytical P and i_L R"
+"MS\nphi_list = -90:5:90;                          % commanded phase shifts [d"
+"eg]\nN   = numel(phi_list);\nres = zeros(N, 7);   % phi | P_an | P_sim | errP"
+"(%Pmax) | Irms_an | Irms_sim | errI(%)\nfor run_i = 1:N\n  dab_params;       "
+"                          % base values\n  phi_op_deg = phi_list(run_i);     "
+"              % operating point for this run\n  dab_derived;                 "
+"               % recompute t_shift, i_init, P_op, i_rms_op\n  opts = struct()"
+";\n  opts.ModelVars.phi_op_deg = phi_op_deg;\n  opts.ModelVars.t_shift    = t"
+"_shift;\n  opts.ModelVars.i_init     = i_init;\n  opts.SolverOpts.TimeSpan  ="
+" 10*Ts_sw;\n  out = plecs('simulate', opts);\n  t = out.Time(:);  V = out.Val"
+"ues;\n  if size(V,1) ~= numel(t), V = V.'; end      % ensure rows = time samp"
+"les\n  P_sim = V(end,1);\n  idx   = t >= t(end) - Ts_sw;                % las"
+"t switching period\n  ti = t(idx);  ii = V(idx,2);\n  Irms_sim = sqrt(trapz(t"
+"i, ii.^2)/(ti(end) - ti(1)));\n  res(run_i,:) = [phi_op_deg, P_op, P_sim, 100"
+"*(P_sim - P_op)/P_max, ...\n              i_rms_op, Irms_sim, 100*(Irms_sim -"
+" i_rms_op)/i_rms_op];\nend\nfid = fopen('M2_phi_sweep.csv', 'w');\nfprintf(fi"
+"d, 'phi_deg,P_an_W,P_sim_W,errP_pctPmax,Irms_an_A,Irms_sim_A,errI_pct\\n');\n"
+"fprintf(fid, '%g,%.3f,%.3f,%.5f,%.4f,%.4f,%.5f\\n', res.');\nfclose(fid);\npr"
+"intf('\\n phi    P_an      P_sim     errP%%Pmax  Irms_an  Irms_sim  errI%%\\n"
+"');\nprintf('%5.0f %9.1f %9.1f %9.4f %8.3f %8.3f %8.4f\\n', res.');"
   }
 }

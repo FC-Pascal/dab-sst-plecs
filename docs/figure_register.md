@@ -2,3 +2,4 @@
 | Fig ID | File | Milestone | Draft caption | Source (model/tool) | Commit |
 |---|---|---|---|---|---|
 | FIG-M1-01 | reports/figures/M1/fig_M1_01_sst_architecture.png | M1 | Solid-state transformer (SST) high-level architecture showing series-input/parallel-output DAB cells and the modelled 800 V / 400 V, 10 kW cell | draw.io (app.diagrams.net) | pending |
+| FIG-M2-07 | reports/figures/M2/fig_M2_07_phi_sweep_verification.png (.pdf) | M2 | Steady-state phase-shift sweep ($\phi = -90^\circ$ to $+90^\circ$, 37 points) comparing ideal SPS PLECS simulation against analytical equations for transferred power $P$ and primary RMS inductor current $I_{L,\text{rms}}$ ($\max |\Delta P| = 0.0000\%$ of $P_{\max}$, $\max |\Delta I_{\text{rms}}| = 0.109\%$). | PLECS (`M2_dab_sps_ideal`, `M2 phi sweep` script) + Python (`analysis/plot_M2_sweep.py`); data: `results/processed/M2_phi_sweep.csv`, `results/processed/M2_phi_analytical.csv` | pending |

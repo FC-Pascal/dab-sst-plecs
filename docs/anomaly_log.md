@@ -30,3 +30,14 @@
 - Fix: Steady-state initial condition for open-loop studies. Hardware mitigation (soft-start / series DC blocking) deferred to control milestone.
 - Evidence (figure ID): fig_M2_03, fig_M2_04 (fig_M2_05).
 - Impact if uncorrected: i_rms 21.2 A vs 14.47 A (~2.15x conduction loss), primary ZVS lost, transformer DC bias.
+
+## ANOM-004: Sweep results collapsed to a single row (script bug)
+- Symptom: 36 of 37 sweep rows were zero; only phi = 90 deg was stored.
+- Expected value (from equations): 37 rows, phi = -90 to +90 deg.
+- Observed value: result table grew to 64 000 rows; last row correct.
+- Hypothesis: Loop counter overwritten inside the loop.
+- Test performed: Variable name search: 'k' is defined in dab_derived.m (k = 64 000).
+- Root cause: Octave scripts share one workspace; loop index 'k' collided with the power coefficient 'k'.
+- Fix: Renamed coefficient to k_P and loop index to run_i.
+- Evidence (figure ID): console output before/after (Appendix).
+- Lesson: shared-workspace scripts need distinct, descriptive variable names.
