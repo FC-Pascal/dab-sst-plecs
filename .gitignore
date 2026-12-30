@@ -3,3 +3,4 @@ results/raw/*
 Thumbs.db
 desktop.ini
 *.tmp
+*.autosave
